@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DéductiPro – Dépenses professionnelles déductibles</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,800;1,9..144,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F4F1EB;
+  --navy: #162032;
+  --orange: #E07030;
+  --orange-light: #FDF0E8;
+  --green: #1A6B46;
+  --green-light: #E8F5EE;
+  --amber: #B87D1A;
+  --amber-light: #FDF5E0;
+  --red: #C03030;
+  --red-light: #FDECEC;
+  --purple: #4A3A8A;
+  --purple-light: #EDEAFC;
+  --text: #1A1714;
+  --muted: #6B6560;
+  --border: #DDD9D0;
+  --card: #FFFFFF;
+  --radius: 14px;
+  --shadow: 0 2px 16px rgba(22,32,50,.07);
+  --shadow-lg: 0 8px 40px rgba(22,32,50,.13);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); font-size: 15px; line-height: 1.6; }
+h1,h2,h3,h4 { font-family: 'Fraunces', serif; font-weight: 600; line-height: 1.2; }
+
+/* ── NAV ── */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--navy);
+  display: flex; align-items: center; gap: 0;
+  padding: 0 32px;
+  box-shadow: 0 2px 20px rgba(0,0,0,.25);
+}
+.nav-logo {
+  font-family: 'Fraunces', serif;
+  color: #fff; font-size: 18px; font-weight: 600;
+  padding: 16px 24px 16px 0;
+  border-right: 1px solid rgba(255,255,255,.12);
+  margin-right: 8px;
+  white-space: nowrap;
+  letter-spacing: -.01em;
+}
+.nav-logo span { color: var(--orange); font-style: italic; }
+.nav-tabs { display: flex; gap: 2px; flex: 1; overflow-x: auto; scrollbar-width: none; }
+.nav-tabs::-webkit-scrollbar { display: none; }
+.nav-tab {
+  color: rgba(255,255,255,.6);
+  font-size: 13px; font-weight: 500;
+  padding: 18px 16px;
+  cursor: pointer; white-space: nowrap;
+  border-bottom: 3px solid transparent;
+  transition: all .2s;
+  user-select: none;
+}
+.nav-tab:hover { color: rgba(255,255,255,.9); }
+.nav-tab.active { color: #fff; border-bottom-color: var(--orange); }
+
+/* ── PAGES ── */
+.page { display: none; min-height: calc(100vh - 56px); }
+.page.active { display: block; animation: fadeIn .3s ease; }
+@keyframes fadeIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
+
+/* ── HERO ── */
+.hero {
+  background: var(--navy);
+  padding: 72px 40px 80px;
+  position: relative; overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 60% 80% at 70% 50%, rgba(224,112,48,.15) 0%, transparent 70%),
+              radial-gradient(ellipse 40% 60% at 20% 80%, rgba(74,58,138,.2) 0%, transparent 60%);
+  pointer-events: none;
+}
+.hero-inner { max-width: 900px; margin: 0 auto; position: relative; }
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(224,112,48,.15); border: 1px solid rgba(224,112,48,.3);
+  color: #F5A870; font-size: 12px; font-weight: 500;
+  padding: 5px 12px; border-radius: 20px; margin-bottom: 24px;
+  letter-spacing: .03em; text-transform: uppercase;
+}
+.hero h1 {
+  font-size: clamp(36px, 5vw, 62px);
+  color: #fff; font-weight: 800;
+  letter-spacing: -.03em; margin-bottom: 20px;
+  max-width: 700px;
+}
+.hero h1 em { font-style: italic; color: #F5A870; }
+.hero-sub {
+  color: rgba(255,255,255,.6); font-size: 17px;
+  max-width: 520px; margin-bottom: 40px; line-height: 1.7;
+}
+.hero-stats {
+  display: flex; gap: 32px; flex-wrap: wrap;
+  padding-top: 32px; border-top: 1px solid rgba(255,255,255,.1);
+}
+.hero-stat-num {
+  font-family: 'Fraunces', serif;
+  font-size: 42px; font-weight: 800; color: #fff; line-height: 1;
+}
+.hero-stat-num span { color: var(--orange); }
+.hero-stat-label { color: rgba(255,255,255,.5); font-size: 12px; font-weight: 500; margin-top: 4px; text-transform: uppercase; letter-spacing: .05em; }
+
+/* ── SECTION ── */
+.section { max-width: 960px; margin: 0 auto; padding: 56px 24px; }
+.section-title {
+  font-size: 13px; font-weight: 600; color: var(--orange);
+  text-transform: uppercase; letter-spacing: .08em; margin-bottom: 12px;
+}
+.section-h2 { font-size: clamp(26px, 3vw, 38px); font-weight: 700; margin-bottom: 8px; letter-spacing: -.02em; }
+.section-sub { color: var(--muted); font-size: 15px; max-width: 560px; line-height: 1.7; }
+
+/* ── FEATURE CARDS ── */
+.feat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 36px; }
+.feat-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 28px 24px;
+  cursor: pointer; transition: all .2s;
+  position: relative; overflow: hidden;
+}
+.feat-card::after {
+  content: ''; position: absolute;
+  bottom: 0; left: 0; right: 0; height: 3px;
+  background: var(--c, var(--orange));
+  transform: scaleX(0); transform-origin: left;
+  transition: transform .2s;
+}
+.feat-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+.feat-card:hover::after { transform: scaleX(1); }
+.feat-icon { font-size: 28px; margin-bottom: 16px; display: block; }
+.feat-card h3 { font-size: 17px; font-weight: 600; margin-bottom: 6px; }
+.feat-card p { font-size: 13px; color: var(--muted); line-height: 1.6; }
+.feat-arrow { position: absolute; top: 24px; right: 24px; color: var(--border); font-size: 18px; transition: all .2s; }
+.feat-card:hover .feat-arrow { color: var(--orange); transform: translate(2px,-2px); }
+
+/* ── STEPS ── */
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; margin-top: 40px; }
+.step { display: flex; gap: 20px; align-items: flex-start; }
+.step-num {
+  flex-shrink: 0; width: 40px; height: 40px;
+  background: var(--navy); color: #fff;
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font-family: 'Fraunces', serif; font-size: 18px; font-weight: 600;
+}
+.step-body h4 { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+.step-body p { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+/* ── RULE CARDS ── */
+.rules-strip { background: var(--navy); padding: 56px 24px; }
+.rules-inner { max-width: 960px; margin: 0 auto; }
+.rules-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 32px; }
+.rule-card {
+  background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1);
+  border-radius: var(--radius); padding: 24px;
+  color: #fff;
+}
+.rule-card .rule-icon { font-size: 24px; margin-bottom: 14px; display: block; }
+.rule-card h4 { font-size: 15px; font-weight: 600; color: #fff; margin-bottom: 6px; }
+.rule-card p { font-size: 13px; color: rgba(255,255,255,.55); line-height: 1.6; }
+
+/* ── EXPLORER ── */
+.exp-wrap { max-width: 960px; margin: 0 auto; padding: 40px 24px 60px; }
+.exp-top { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-bottom: 20px; }
+.search-box {
+  flex: 1; min-width: 240px;
+  position: relative;
+}
+.search-box input {
+  width: 100%; padding: 11px 16px 11px 40px;
+  border-radius: 10px; border: 1.5px solid var(--border);
+  background: var(--card); color: var(--text);
+  font-family: 'DM Sans', sans-serif; font-size: 14px; outline: none;
+  transition: border-color .2s;
+}
+.search-box input:focus { border-color: var(--navy); }
+.search-box::before { content: '🔍'; position: absolute; left: 13px; top: 50%; transform: translateY(-50%); font-size: 13px; }
+.filter-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+.fchip {
+  padding: 6px 14px; border-radius: 20px;
+  border: 1.5px solid var(--border);
+  background: var(--card); color: var(--muted);
+  font-size: 12px; font-weight: 500; cursor: pointer;
+  transition: all .15s; white-space: nowrap;
+}
+.fchip:hover { border-color: #aaa; color: var(--text); }
+.fchip.active { background: var(--navy); border-color: var(--navy); color: #fff; }
+.fchip.active.avo { background: var(--purple); border-color: var(--purple); }
+.exp-stats { font-size: 12px; color: var(--muted); text-align: right; margin-bottom: 16px; }
+.section-divider { font-size: 11px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; margin: 28px 0 10px; padding-left: 2px; }
+
+.exp-cat { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: 10px; overflow: hidden; transition: box-shadow .2s; }
+.exp-cat.avo-cat { border-left: 4px solid var(--purple); }
+.exp-cat:hover { box-shadow: var(--shadow); }
+.exp-cat-head { display: flex; align-items: center; gap: 12px; padding: 14px 18px; cursor: pointer; user-select: none; }
+.exp-cat-head:hover { background: #FAFAF8; }
+.exp-cat-title { font-size: 14px; font-weight: 600; flex: 1; }
+.exp-cat-count { font-size: 11px; color: var(--muted); background: var(--bg); padding: 2px 8px; border-radius: 20px; }
+.exp-cat-chev { color: var(--muted); font-size: 11px; transition: transform .2s; }
+.exp-cat-chev.open { transform: rotate(180deg); }
+.exp-cat-body { padding: 4px 18px 16px; }
+.items-wrap { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.item-pill {
+  font-size: 12px; padding: 4px 11px;
+  border-radius: 20px; border: 1px solid var(--border);
+  color: var(--muted); background: var(--card);
+  line-height: 1.4; transition: background .15s;
+}
+.item-pill:hover { background: var(--bg); }
+.item-pill.warn { border-color: #F0C060; color: #7A5010; background: #FFFBF0; }
+.item-pill.no   { border-color: #FFAAAA; color: #882222; background: #FFF5F5; }
+.badge { font-size: 10px; padding: 1px 7px; border-radius: 10px; color: #fff; margin-left: 5px; vertical-align: middle; display: inline-block; }
+.b-ok   { background: #1A8050; }
+.b-warn { background: #C08020; }
+.b-no   { background: #D03030; }
+.exp-note { font-size: 12px; color: var(--muted); margin-top: 10px; padding: 8px 12px; background: var(--bg); border-radius: 8px; border-left: 3px solid var(--border); line-height: 1.6; }
+.exp-note.avo-note { border-left-color: var(--purple); background: var(--purple-light); color: #3A2A7A; }
+
+/* ── AVOCAT PAGE ── */
+.avo-hero {
+  background: linear-gradient(135deg, #1A1030 0%, #2D1F6A 50%, #162032 100%);
+  padding: 64px 40px;
+}
+.avo-hero-inner { max-width: 860px; margin: 0 auto; }
+.avo-tag { display: inline-block; background: rgba(150,130,255,.2); border: 1px solid rgba(150,130,255,.35); color: #C8BCFF; font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; padding: 4px 12px; border-radius: 20px; margin-bottom: 20px; }
+.avo-hero h1 { font-size: clamp(32px, 4vw, 54px); color: #fff; font-weight: 800; letter-spacing: -.03em; margin-bottom: 16px; max-width: 640px; }
+.avo-hero h1 em { color: #B8A8FF; font-style: italic; }
+.avo-hero p { color: rgba(255,255,255,.6); font-size: 16px; max-width: 500px; line-height: 1.7; }
+.avo-section { max-width: 960px; margin: 0 auto; padding: 48px 24px; }
+.avo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-top: 32px; }
+.avo-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 24px;
+  transition: all .2s;
+}
+.avo-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+.avo-card-title { font-size: 15px; font-weight: 600; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+.avo-card-title .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--purple); flex-shrink: 0; }
+.avo-items { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+.avo-items li { font-size: 13px; color: var(--muted); display: flex; align-items: flex-start; gap: 8px; line-height: 1.5; }
+.avo-items li::before { content: '✓'; color: var(--green); font-weight: 600; flex-shrink: 0; margin-top: 1px; }
+.avo-items li.warn::before { content: '~'; color: var(--amber); }
+.avo-items li.no::before { content: '✕'; color: var(--red); }
+.avo-alert {
+  background: var(--purple-light); border: 1px solid rgba(74,58,138,.2);
+  border-radius: var(--radius); padding: 20px 24px;
+  margin-top: 32px; display: flex; gap: 16px; align-items: flex-start;
+}
+.avo-alert-icon { font-size: 22px; flex-shrink: 0; margin-top: 2px; }
+.avo-alert h4 { font-size: 14px; font-weight: 600; color: var(--purple); margin-bottom: 4px; }
+.avo-alert p { font-size: 13px; color: #4A3A8A; line-height: 1.6; }
+
+/* ── CALCULATEUR ── */
+.calc-layout { max-width: 960px; margin: 0 auto; padding: 48px 24px 64px; display: grid; grid-template-columns: 1fr 340px; gap: 32px; align-items: start; }
+@media(max-width: 720px){ .calc-layout { grid-template-columns: 1fr; } }
+.calc-form-title { font-size: 13px; font-weight: 600; color: var(--orange); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 8px; }
+.calc-form-h2 { font-size: 28px; font-weight: 700; letter-spacing: -.02em; margin-bottom: 6px; }
+.calc-form-sub { color: var(--muted); font-size: 14px; line-height: 1.6; margin-bottom: 28px; }
+.calc-cat { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 24px; margin-bottom: 12px; }
+.calc-cat-title { font-size: 14px; font-weight: 600; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+.calc-rows { display: flex; flex-direction: column; gap: 10px; }
+.calc-row { display: flex; align-items: center; gap: 12px; }
+.calc-row label { flex: 1; font-size: 13px; color: var(--muted); line-height: 1.4; }
+.calc-row input[type=number] {
+  width: 110px; flex-shrink: 0;
+  padding: 7px 10px; border-radius: 8px;
+  border: 1.5px solid var(--border);
+  font-family: 'DM Sans', sans-serif; font-size: 13px;
+  background: var(--bg); color: var(--text); outline: none;
+  text-align: right; transition: border-color .2s;
+}
+.calc-row input:focus { border-color: var(--navy); background: #fff; }
+.calc-row .pct { font-size: 12px; color: var(--muted); white-space: nowrap; }
+/* sticky result card */
+.result-card {
+  background: var(--navy); border-radius: var(--radius);
+  padding: 28px 24px; position: sticky; top: 72px;
+  color: #fff;
+}
+.result-card h3 { font-family: 'Fraunces', serif; font-size: 20px; font-weight: 600; margin-bottom: 20px; }
+.result-total-label { font-size: 12px; color: rgba(255,255,255,.5); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 6px; }
+.result-total-num {
+  font-family: 'Fraunces', serif;
+  font-size: 48px; font-weight: 800; color: #fff; line-height: 1;
+  margin-bottom: 4px; letter-spacing: -.03em;
+}
+.result-total-num span { color: var(--orange); }
+.result-total-sub { font-size: 12px; color: rgba(255,255,255,.4); margin-bottom: 24px; }
+.result-divider { border: none; border-top: 1px solid rgba(255,255,255,.1); margin: 20px 0; }
+.result-savings-title { font-size: 12px; color: rgba(255,255,255,.5); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 12px; }
+.result-savings-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.result-savings-rate { font-size: 13px; color: rgba(255,255,255,.6); }
+.result-savings-val { font-family: 'Fraunces', serif; font-size: 20px; font-weight: 600; }
+.result-savings-val.s30 { color: #90D4A8; }
+.result-savings-val.s41 { color: #F5A870; }
+.result-savings-val.s45 { color: #F07070; }
+.result-note { font-size: 11px; color: rgba(255,255,255,.3); margin-top: 16px; line-height: 1.6; }
+.result-breakdown { margin-top: 20px; }
+.result-breakdown-title { font-size: 12px; color: rgba(255,255,255,.4); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 10px; }
+.rb-row { display: flex; justify-content: space-between; margin-bottom: 6px; }
+.rb-label { font-size: 12px; color: rgba(255,255,255,.5); }
+.rb-val { font-size: 13px; font-weight: 500; }
+
+/* ── RÈGLES PAGE ── */
+.regles-hero { background: var(--bg); padding: 56px 40px 0; }
+.regles-hero-inner { max-width: 860px; margin: 0 auto; }
+.big-rules { max-width: 960px; margin: 0 auto; padding: 40px 24px 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+.big-rule {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 28px;
+  position: relative; overflow: hidden;
+}
+.big-rule::before {
+  content: attr(data-num);
+  position: absolute; top: -16px; right: 16px;
+  font-family: 'Fraunces', serif;
+  font-size: 80px; font-weight: 800; color: var(--bg);
+  line-height: 1; pointer-events: none;
+}
+.big-rule-icon { font-size: 26px; margin-bottom: 14px; display: block; }
+.big-rule h3 { font-size: 16px; font-weight: 600; margin-bottom: 8px; }
+.big-rule p { font-size: 13px; color: var(--muted); line-height: 1.7; }
+.faq-section { max-width: 800px; margin: 0 auto; padding: 56px 24px; }
+.faq-section .section-h2 { margin-bottom: 28px; }
+.faq-item { border-bottom: 1px solid var(--border); }
+.faq-q {
+  display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  padding: 18px 0; cursor: pointer; user-select: none;
+  font-size: 15px; font-weight: 500;
+  transition: color .15s;
+}
+.faq-q:hover { color: var(--orange); }
+.faq-q-icon { font-size: 18px; color: var(--muted); transition: transform .2s; flex-shrink: 0; }
+.faq-q.open .faq-q-icon { transform: rotate(45deg); color: var(--orange); }
+.faq-a { font-size: 14px; color: var(--muted); line-height: 1.7; max-height: 0; overflow: hidden; transition: max-height .3s ease, padding .3s; }
+.faq-a.open { max-height: 400px; padding-bottom: 18px; }
+.mistakes { background: #FFF8F2; border: 1px solid #F5D5BA; border-radius: var(--radius); max-width: 800px; margin: 0 auto 48px; padding: 28px 32px; }
+.mistakes h3 { font-size: 18px; font-weight: 600; margin-bottom: 18px; color: #8A3A10; }
+.mistake-row { display: flex; gap: 12px; margin-bottom: 12px; align-items: flex-start; }
+.mistake-x { color: var(--red); font-size: 14px; font-weight: 700; flex-shrink: 0; margin-top: 2px; }
+.mistake-text { font-size: 13px; color: var(--muted); line-height: 1.6; }
+.mistake-text strong { color: var(--text); font-weight: 500; }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--navy); color: rgba(255,255,255,.4);
+  text-align: center; padding: 28px 24px;
+  font-size: 12px; line-height: 1.8;
+}
+footer strong { color: rgba(255,255,255,.7); font-weight: 500; }
+
+/* ── UTIL ── */
+.hidden { display: none !important; }
+.legend-row { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
+.legend-item { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
+.ldot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+.ldot-ok { background: #1A8050; } .ldot-mid { background: #C08020; } .ldot-no { background: #D03030; }
+
+@media(max-width: 600px){
+  nav { padding: 0 16px; }
+  .hero { padding: 48px 20px 56px; }
+  .section { padding: 40px 16px; }
+  .hero-stats { gap: 20px; }
+  .avo-hero { padding: 48px 20px; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Déduc<span>ti</span>Pro</div>
+  <div class="nav-tabs">
+    <div class="nav-tab active" onclick="showPage('home',this)">🏠 Accueil</div>
+    <div class="nav-tab" onclick="showPage('explorer',this)">🔍 Explorateur</div>
+    <div class="nav-tab" onclick="showPage('avocat',this)">⚖️ Avocats</div>
+    <div class="nav-tab" onclick="showPage('calc',this)">🧮 Calculateur</div>
+    <div class="nav-tab" onclick="showPage('regles',this)">📌 Règles d'or</div>
+  </div>
+</nav>
+
+<!-- ═══════════════════ PAGE: ACCUEIL ═══════════════════ -->
+<div id="page-home" class="page active">
+
+  <div class="hero">
+    <div class="hero-inner">
+      <div class="hero-badge">✦ Déclaration contrôlée · Régime réel</div>
+      <h1>Tout ce que vous pouvez <em>déduire</em> en entreprise individuelle</h1>
+      <p class="hero-sub">Un guide complet et interactif des dépenses professionnelles déductibles — avec une section dédiée aux avocats.</p>
+      <div class="hero-stats">
+        <div>
+          <div class="hero-stat-num">200<span>+</span></div>
+          <div class="hero-stat-label">exemples de dépenses</div>
+        </div>
+        <div>
+          <div class="hero-stat-num">13</div>
+          <div class="hero-stat-label">catégories couvertes</div>
+        </div>
+        <div>
+          <div class="hero-stat-num">7</div>
+          <div class="hero-stat-label">sous-sections avocats</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Explorer le guide</div>
+    <h2 class="section-h2">Naviguez par section</h2>
+    <p class="section-sub">Chaque section est interactive — cherchez, filtrez et calculez l'impact réel de vos charges.</p>
+    <div class="feat-grid">
+      <div class="feat-card" style="--c:#3D5A8A" onclick="showPage('explorer',document.querySelectorAll('.nav-tab')[1])">
+        <span class="feat-icon">🔍</span>
+        <h3>Explorateur</h3>
+        <p>200+ dépenses déductibles classées et filtrables par catégorie, avec indication déductible / partiel / non déductible.</p>
+        <span class="feat-arrow">↗</span>
+      </div>
+      <div class="feat-card" style="--c:#4A3A8A" onclick="showPage('avocat',document.querySelectorAll('.nav-tab')[2])">
+        <span class="feat-icon">⚖️</span>
+        <h3>Guide avocats</h3>
+        <p>RPVA, robe, CNBF, Dalloz, documentation juridique, CARPA… une section entièrement dédiée à la profession.</p>
+        <span class="feat-arrow">↗</span>
+      </div>
+      <div class="feat-card" style="--c:#D06020" onclick="showPage('calc',document.querySelectorAll('.nav-tab')[3])">
+        <span class="feat-icon">🧮</span>
+        <h3>Calculateur</h3>
+        <p>Estimez vos charges déductibles annuelles et visualisez votre économie d'impôt selon votre tranche marginale.</p>
+        <span class="feat-arrow">↗</span>
+      </div>
+      <div class="feat-card" style="--c:#1A6B46" onclick="showPage('regles',document.querySelectorAll('.nav-tab')[4])">
+        <span class="feat-icon">📌</span>
+        <h3>Règles d'or</h3>
+        <p>Les 6 principes clés, les erreurs à éviter et les questions fréquentes pour ne pas se faire redresser.</p>
+        <span class="feat-arrow">↗</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="rules-strip">
+    <div class="rules-inner">
+      <div class="section-title" style="color:#F5A870">Les fondamentaux</div>
+      <h2 class="section-h2" style="color:#fff;margin-bottom:8px">3 conditions pour qu'une charge soit déductible</h2>
+      <div class="rules-grid" style="margin-top:28px">
+        <div class="rule-card">
+          <span class="rule-icon">📎</span>
+          <h4>Justifiée</h4>
+          <p>Toute dépense doit être appuyée par une facture, un ticket ou un reçu. Sans justificatif, pas de déduction.</p>
+        </div>
+        <div class="rule-card">
+          <span class="rule-icon">🎯</span>
+          <h4>Engagée dans l'intérêt de l'activité</h4>
+          <p>La dépense doit avoir un lien direct et réel avec votre activité professionnelle.</p>
+        </div>
+        <div class="rule-card">
+          <span class="rule-icon">📅</span>
+          <h4>Rattachée à l'exercice</h4>
+          <p>La charge doit être engagée au cours de l'exercice comptable pour lequel vous la déduisez.</p>
+        </div>
+        <div class="rule-card">
+          <span class="rule-icon">⚖️</span>
+          <h4>Non excessive</h4>
+          <p>Le montant doit être proportionnel à l'activité. Une dépense exagérée peut être requalifiée lors d'un contrôle.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Comment ça marche</div>
+    <h2 class="section-h2">Du justificatif à l'économie d'impôt</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <h4>Identifiez la dépense</h4>
+          <p>Chaque euro dépensé pour votre activité est potentiellement déductible. Utilisez l'explorateur pour vérifier.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <h4>Conservez le justificatif</h4>
+          <p>Facture, reçu, note de frais — à conserver 6 ans. Numérisez systématiquement avec votre logiciel comptable.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <h4>Déduisez du bénéfice</h4>
+          <p>La charge vient en déduction de votre bénéfice imposable. Moins de bénéfice = moins d'IR et moins de cotisations.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-body">
+          <h4>Validez avec votre comptable</h4>
+          <p>Pour les cas ambigus (usage mixte, montants importants), soumettez toujours à votre expert-comptable.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══════════════════ PAGE: EXPLORATEUR ═══════════════════ -->
+<div id="page-explorer" class="page">
+  <div class="exp-wrap">
+    <h2 style="font-size:28px;font-weight:700;letter-spacing:-.02em;margin-bottom:6px">Explorateur de dépenses</h2>
+    <p style="color:var(--muted);font-size:14px;margin-bottom:24px">Recherchez, filtrez, et identifiez instantanément le statut de chaque dépense.</p>
+    <div class="exp-top">
+      <div class="search-box">
+        <input id="exp-search" placeholder="Rechercher une dépense…" oninput="expFilter()">
+      </div>
+    </div>
+    <div class="filter-row" id="exp-filters"></div>
+    <div class="legend-row">
+      <span class="legend-item"><span class="ldot ldot-ok"></span> Déductible</span>
+      <span class="legend-item"><span class="ldot ldot-mid"></span> Partiellement</span>
+      <span class="legend-item"><span class="ldot ldot-no"></span> Non déductible</span>
+    </div>
+    <div class="exp-stats" id="exp-stats"></div>
+    <div id="exp-list"></div>
+  </div>
+</div>
+
+<!-- ═══════════════════ PAGE: AVOCAT ═══════════════════ -->
+<div id="page-avocat" class="page">
+
+  <div class="avo-hero">
+    <div class="avo-hero-inner">
+      <div class="avo-tag">Guide spécialisé · Profession réglementée</div>
+      <h1>Les dépenses déductibles<br>pour les <em>avocats</em></h1>
+      <p>Cotisations CNBF, RPVA, documentation juridique, robe, logiciels métier… un guide exhaustif spécifique à la profession.</p>
+    </div>
+  </div>
+
+  <div class="avo-section">
+    <div class="avo-alert">
+      <div class="avo-alert-icon">⚠️</div>
+      <div>
+        <h4>Régime fiscal spécifique aux avocats</h4>
+        <p>Les avocats exerçant en libéral relèvent des BNC (Bénéfices Non Commerciaux) et de la déclaration contrôlée (2035). La CNBF remplace l'URSSAF pour la retraite et la prévoyance. Les règles déontologiques du Barreau encadrent également la communication et les dépenses de représentation.</p>
+      </div>
+    </div>
+
+    <div style="margin-top:40px">
+      <div class="section-title">Cotisations & ordre</div>
+      <h2 class="section-h2" style="margin-bottom:20px">Obligations professionnelles</h2>
+      <div class="avo-grid">
+        <div class="avo-card">
+          <div class="avo-card-title"><span class="dot"></span>Barreau & CNB</div>
+          <ul class="avo-items">
+            <li>Cotisation annuelle au Barreau local</li>
+            <li>Cotisation CNB (Conseil National des Barreaux)</li>
+            <li>Contribution à l'aide juridictionnelle (CARPA)</li>
+            <li>Cotisation à l'Ordre des avocats</li>
+            <li>Cotisation à une association du Barreau</li>
+            <li>Cotisation à une section spécialisée (pénal, affaires…)</li>
+          </ul>
+        </div>
+        <div class="avo-card">
+          <div class="avo-card-title"><span class="dot"></span>CNBF – Retraite & prévoyance</div>
+          <ul class="avo-items">
+            <li>Cotisation CNBF – retraite de base</li>
+            <li>Cotisation CNBF – retraite complémentaire</li>
+            <li>Cotisation CNBF – prévoyance invalidité/décès</li>
+            <li>Assurance RCP obligatoire</li>
+            <li>Contrat Madelin complémentaire</li>
+          </ul>
+        </div>
+        <div class="avo-card">
+          <div class="avo-card-title"><span class="dot"></span>Associations professionnelles</div>
+          <ul class="avo-items">
+            <li>Cotisation SAF, ACB, FNUJA, Conférence du stage…</li>
+            <li>Cotisation AFJE ou ACE</li>
+            <li>Syndicat d'avocats</li>
+            <li>Associations de spécialistes (droit fiscal, social…)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:48px">
+      <div class="section-title">Formation & documentation</div>
+      <h2 class="section-h2" style="margin-bottom:20px">Obligation déontologique de 20h/an</h2>
+      <div class="avo-grid">
+        <div class="avo-card">
+          <div class="avo-card-title"><span class="dot"></span>Formation continue (art. 14-2 RIN)</div>
+          <ul class="avo-items">
+            <li>Formation continue obligatoire (20h/an)</li>
+            <li>Colloques et séminaires juridiques</li>
+            <li>Congrès national ou international du Barreau</li>
+            <li>Formations EFB</li>
+            <li>Stage de spécialisation (CPA, mastère…)</li>
+            <li>Passage d'examen de spécialisation</li>
+            <li class="warn">Formation linguistique à visée pro (anglais juridique)</li>
+          </ul>
+        </div>
+        <div class="avo-card">
+          <div class="avo-card-title"><span class="dot"></span>Documentation juridique</div>
+          <ul class="avo-items">
+            <li>Abonnement Dalloz / LexisNexis / Lamy / EFL</li>
+            <li>Abonnement Lexbase, Doctrine.fr, Jurisclasseur</li>
+            <li>Gazette du Palais, JCP, AJ Pénal, AJDA…</li>
+            <li>Codes annotés, traités de droit</li>
+            <li>Bulletins d'actualité (BRDA, BJS, BTS…)</li>
+            <li>Banques de modèles d'actes et clauses</li>
+            <li>Bases de jurisprudence</li>
+          </ul>
+        </div>
+        <div class="avo-card">
+          <div class="avo-card-title"><span class="dot"></span>Logiciels métier</div>
+          <ul class="avo-items">
+            <li>Logiciel de gestion cabinet (Clio, Jarvis, Kleos…)</li>
+            <li>RPVA (Réseau Privé Virtuel des Avocats)</li>
+            <li>E-Barreau, e-greffe</li>
+            <li>Certificat de signature électronique</li>
+            <li>Dictée vocale (Dragon…), gestion documentaire</li>
+            <li>Outils IA juridiques (Harvey, Luminance…)</li>
+            <li>Outil de veille juridique automatisée</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:48px">
+      <div class="section-title">Équipement & frais de procédure</div>
+      <h2 class="section-h2" style="margin-bottom:20px">Spécificités professionnelles</h2>
+      <div class="avo-grid">
+        <div class="avo-card">
+          <div class="avo-card-title"><span class="dot"></span>Robe & tenue professionnelle</div>
+          <ul class="avo-items">
+            <li>Robe d'avocat (achat + entretien)</li>
+            <li>Épaulettes, plastron, col blanc</li>
+            <li>Toge de cérémonie du Barreau</li>
+            <li>Cartable et mallette de transport dossiers</li>
+            <li class="no">Costume/tailleur portables en ville</li>
+            <li class="no">Chaussures de ville, bijoux, montre</li>
+          </ul>
+        </div>
+        <div class="avo-card">
+          <div class="avo-card-title"><span class="dot"></span>Frais de procédure</div>
+          <ul class="avo-items">
+            <li>Frais de reprographie dossiers de plaidoirie</li>
+            <li>Frais de traduction d'actes (supportés définitivement)</li>
+            <li>Timbres fiscaux et frais de greffe définitifs</li>
+            <li>Frais PLEX (portail communication électronique)</li>
+            <li class="warn">Droits de plaidoirie avancés et refacturés (débours)</li>
+            <li class="warn">Frais d'huissier ou d'expertise avancés (débours)</li>
+          </ul>
+        </div>
+        <div class="avo-card">
+          <div class="avo-card-title"><span class="dot"></span>Vie du cabinet</div>
+          <ul class="avo-items">
+            <li>Redevance de collaboration au cabinet d'accueil</li>
+            <li>Quote-part charges de structure partagée</li>
+            <li>Secrétariat externalisé, permanence téléphonique</li>
+            <li>Honoraires de correspondance</li>
+            <li>Location de salle d'audience/réunion</li>
+            <li>Frais de gestion CARPA</li>
+            <li>Contribution au fonds de garantie du Barreau</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="avo-alert" style="margin-top:40px;background:#FFF8F2;border-color:#F5D5BA">
+      <div class="avo-alert-icon">💡</div>
+      <div>
+        <h4 style="color:#8A3A10">La règle des débours</h4>
+        <p style="color:#5A2A08">Les frais avancés pour le compte du client et intégralement remboursés (frais d'huissier, droits de plaidoirie…) sont des <strong>débours</strong> : ils ne constituent ni une charge ni un produit pour le cabinet. Seuls les frais définitivement supportés par le cabinet sont déductibles. Votre comptable gère cette distinction automatiquement.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ PAGE: CALCULATEUR ═══════════════════ -->
+<div id="page-calc" class="page">
+  <div class="calc-layout">
+    <div>
+      <div class="calc-form-title">Estimation personnalisée</div>
+      <h2 class="calc-form-h2">Calculateur de charges</h2>
+      <p class="calc-form-sub">Saisissez vos estimations annuelles pour chaque catégorie. Le total et l'économie d'impôt estimée s'affichent en temps réel.</p>
+      <div id="calc-cats"></div>
+    </div>
+    <div>
+      <div class="result-card">
+        <h3>Votre estimation</h3>
+        <div class="result-total-label">Total charges déductibles</div>
+        <div class="result-total-num" id="r-total">0 <span>€</span></div>
+        <div class="result-total-sub">estimé sur l'année</div>
+        <hr class="result-divider">
+        <div class="result-savings-title">Économie d'impôt estimée</div>
+        <div class="result-savings-row">
+          <span class="result-savings-rate">Tranche 30 %</span>
+          <span class="result-savings-val s30" id="r-30">0 €</span>
+        </div>
+        <div class="result-savings-row">
+          <span class="result-savings-rate">Tranche 41 %</span>
+          <span class="result-savings-val s41" id="r-41">0 €</span>
+        </div>
+        <div class="result-savings-row">
+          <span class="result-savings-rate">Tranche 45 %</span>
+          <span class="result-savings-val s45" id="r-45">0 €</span>
+        </div>
+        <hr class="result-divider">
+        <div class="result-breakdown-title">Détail par catégorie</div>
+        <div class="result-breakdown" id="r-breakdown"></div>
+        <p class="result-note">Estimation indicative. L'économie réelle dépend de votre TMI, du niveau de vos cotisations et de votre situation personnelle. Consultez votre comptable.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ PAGE: RÈGLES ═══════════════════ -->
+<div id="page-regles" class="page">
+
+  <div class="regles-hero">
+    <div class="regles-hero-inner">
+      <div class="section-title">À connaître absolument</div>
+      <h1 style="font-size:clamp(30px,4vw,50px);font-weight:800;letter-spacing:-.03em;margin-bottom:10px">Les règles d'or</h1>
+      <p style="color:var(--muted);font-size:16px;max-width:500px;line-height:1.7;padding-bottom:40px">Les principes fondamentaux pour déduire en toute sécurité — et les pièges à éviter absolument.</p>
+    </div>
+  </div>
+
+  <div class="big-rules">
+    <div class="big-rule" data-num="1">
+      <span class="big-rule-icon">📎</span>
+      <h3>Toujours un justificatif</h3>
+      <p>Sans facture ou reçu, la déduction est impossible. Numérisez chaque document immédiatement. Durée de conservation : 6 ans minimum.</p>
+    </div>
+    <div class="big-rule" data-num="2">
+      <span class="big-rule-icon">🎯</span>
+      <h3>Lien direct avec l'activité</h3>
+      <p>La charge doit être engagée dans l'intérêt de votre activité professionnelle. L'administration peut demander à voir ce lien établi.</p>
+    </div>
+    <div class="big-rule" data-num="3">
+      <span class="big-rule-icon">⚗️</span>
+      <h3>Usage mixte = prorata</h3>
+      <p>Un bien utilisé à la fois pro et perso (voiture, téléphone, internet, domicile) ne se déduit qu'à hauteur de la quote-part professionnelle.</p>
+    </div>
+    <div class="big-rule" data-num="4">
+      <span class="big-rule-icon">📊</span>
+      <h3>Immobilisations = amortissement</h3>
+      <p>Tout bien > ~500 € HT et d'une durée de vie > 1 an est une immobilisation. On l'amortit sur plusieurs années, pas en charge unique.</p>
+    </div>
+    <div class="big-rule" data-num="5">
+      <span class="big-rule-icon">🍽️</span>
+      <h3>Repas : notez tout</h3>
+      <p>Pour chaque repas professionnel : date, lieu, noms des convives, objet professionnel. Sans ces mentions, la déduction peut être rejetée.</p>
+    </div>
+    <div class="big-rule" data-num="6">
+      <span class="big-rule-icon">🧑‍💼</span>
+      <h3>Votre comptable est votre allié</h3>
+      <p>En cas de doute, soumettez la dépense à votre expert-comptable plutôt que de l'exclure par prudence excessive ou de l'inclure à tort.</p>
+    </div>
+  </div>
+
+  <div style="max-width:800px;margin:48px auto 0;padding:0 24px">
+    <div class="mistakes">
+      <h3>⛔ Erreurs fréquentes à éviter</h3>
+      <div class="mistake-row"><span class="mistake-x">✕</span><div class="mistake-text"><strong>Déduire un loyer fictif en tant que propriétaire.</strong> Un propriétaire ne peut pas se "louer" son propre bien — seules les charges réelles (électricité, assurance…) au prorata sont déductibles.</div></div>
+      <div class="mistake-row"><span class="mistake-x">✕</span><div class="mistake-text"><strong>Cumuler barème kilométrique et frais réels sur le même véhicule.</strong> C'est l'un ou l'autre — pas les deux.</div></div>
+      <div class="mistake-row"><span class="mistake-x">✕</span><div class="mistake-text"><strong>Déduire les vêtements "de travail" portables en ville.</strong> Un costume, même porté exclusivement pour le boulot, n'est déductible que s'il est spécifique à la profession.</div></div>
+      <div class="mistake-row"><span class="mistake-x">✕</span><div class="mistake-text"><strong>Oublier de proratiser un abonnement à usage mixte.</strong> Netflix, Spotify, téléphone perso utilisé aussi en pro → seule la part pro est déductible.</div></div>
+      <div class="mistake-row"><span class="mistake-x">✕</span><div class="mistake-text"><strong>Inscrire le bien immobilier à l'actif professionnel.</strong> Risque de taxation de la plus-value en professionnelle à la revente — bien souvent supérieure à l'économie d'impôt réalisée.</div></div>
+      <div class="mistake-row"><span class="mistake-x">✕</span><div class="mistake-text"><strong>Déduire les débours avocats comme des charges.</strong> Les frais avancés pour le client et remboursés ne sont ni charge ni produit — c'est un simple flux de trésorerie neutre.</div></div>
+    </div>
+  </div>
+
+  <div class="faq-section">
+    <h2 class="section-h2">Questions fréquentes</h2>
+    <div id="faq-container"></div>
+  </div>
+
+</div>
+
+<footer>
+  <strong>DéductiPro</strong> — Guide indicatif à visée pédagogique.<br>
+  Ce document ne constitue pas un conseil fiscal ou juridique. Consultez votre expert-comptable pour votre situation personnelle.<br>
+  Données basées sur la réglementation française en vigueur pour les BNC en déclaration contrôlée (2035).
+</footer>
+
+<script>
+// ─── PAGE SWITCHING ───────────────────────────────────
+function showPage(id, tabEl) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  if (tabEl) tabEl.classList.add('active');
+  window.scrollTo(0,0);
+}
+
+// ─── DATA ─────────────────────────────────────────────
+const cats = [
+  {key:"avocat_cotisations",label:"⚖️ Avocat – Cotisations & ordre",avo:true,calcLabel:"Cotisations Barreau & CNBF",calcDefault:4500,
+    items:[
+      {t:"Cotisation annuelle au Barreau (CNB + Barreau local)",ok:1},
+      {t:"Contribution à l'aide juridictionnelle (CARPA)",ok:1},
+      {t:"Cotisation CNBF – retraite de base",ok:1},
+      {t:"Cotisation CNBF – retraite complémentaire",ok:1},
+      {t:"Cotisation CNBF – prévoyance (invalidité, décès)",ok:1},
+      {t:"Assurance RCP obligatoire",ok:1},
+      {t:"Cotisation à une section spécialisée (pénal, affaires…)",ok:1},
+      {t:"Cotisation à une association de spécialistes (AFJE, ACE, FNUJA…)",ok:1},
+      {t:"Cotisation à un syndicat d'avocats (SAF, ACB…)",ok:1},
+    ],
+    note:"La CNBF est l'équivalent URSSAF des avocats. Toutes les cotisations obligatoires sont déductibles, sauf la fraction non déductible de la CSG (2,4%) et la CRDS."
+  },
+  {key:"avocat_formation",label:"⚖️ Avocat – Formation continue",avo:true,calcLabel:"Formation & documentation (avocat)",calcDefault:2200,
+    items:[
+      {t:"Formation continue obligatoire (20h/an – CNB)",ok:1},
+      {t:"Colloques, séminaires, journées d'études juridiques",ok:1},
+      {t:"Congrès national ou international du Barreau",ok:1},
+      {t:"Formations EFB",ok:1},
+      {t:"Stage de spécialisation (CPA, mastère…)",ok:1},
+      {t:"Abonnement Dalloz / LexisNexis / Lamy / EFL",ok:1},
+      {t:"Abonnement Lexbase, Doctrine.fr, Jurisclasseur",ok:1},
+      {t:"Gazette du Palais, JCP, AJ Pénal, BRDA, BJS…",ok:1},
+      {t:"Codes annotés, traités, banques de modèles d'actes",ok:1},
+      {t:"Formation en anglais juridique",ok:0},
+    ],
+    note:"La formation continue est une obligation déontologique. Tous les frais directement liés sont déductibles."
+  },
+  {key:"avocat_logiciels",label:"⚖️ Avocat – Logiciels métier",avo:true,calcLabel:"Logiciels & abonnements (avocat)",calcDefault:1800,
+    items:[
+      {t:"Logiciel de gestion cabinet (Clio, Jarvis, Kleos, MyLegalSuite…)",ok:1},
+      {t:"RPVA (Réseau Privé Virtuel des Avocats)",ok:1},
+      {t:"E-Barreau, e-greffe",ok:1},
+      {t:"Certificat de signature électronique",ok:1},
+      {t:"Dictée vocale (Dragon…)",ok:1},
+      {t:"Gestion documentaire (iManage, NetDocuments…)",ok:1},
+      {t:"Logiciel IA juridique (Harvey, Luminance…)",ok:1},
+      {t:"Coffre-fort électronique clients",ok:1},
+      {t:"Outil de veille juridique automatisée",ok:1},
+    ],
+    note:null
+  },
+  {key:"avocat_robe",label:"⚖️ Avocat – Robe & frais de procédure",avo:true,calcLabel:"Robe & frais d'audience (avocat)",calcDefault:600,
+    items:[
+      {t:"Robe d'avocat (achat + entretien)",ok:1},
+      {t:"Épaulettes, plastron, col blanc",ok:1},
+      {t:"Toge de cérémonie du Barreau",ok:1},
+      {t:"Cartable, mallette de transport dossiers",ok:1},
+      {t:"Frais de reprographie dossiers de plaidoirie",ok:1},
+      {t:"Frais de traduction d'actes (supportés définitivement)",ok:1},
+      {t:"Timbres fiscaux et frais de greffe définitifs",ok:1},
+      {t:"Droits de plaidoirie avancés et refacturés (débours)",ok:0},
+      {t:"Costume ou tailleur portables en ville",ok:-1},
+    ],
+    note:"La robe est intégralement déductible. Les débours (frais avancés pour le client) ne sont ni charge ni produit."
+  },
+  {key:"avocat_cabinet",label:"⚖️ Avocat – Vie du cabinet",avo:true,calcLabel:"Structure & collaboration (avocat)",calcDefault:3000,
+    items:[
+      {t:"Redevance de collaboration versée à un cabinet d'accueil",ok:1},
+      {t:"Quote-part charges de structure partagée",ok:1},
+      {t:"Secrétariat externalisé, permanence téléphonique",ok:1},
+      {t:"Honoraires de correspondance",ok:1},
+      {t:"Location salle d'audience ou de réunion client",ok:1},
+      {t:"Frais de gestion CARPA",ok:1},
+      {t:"Contribution au fonds de garantie du Barreau",ok:1},
+      {t:"Domiciliation auprès d'un cabinet tiers",ok:1},
+    ],
+    note:null
+  },
+  {key:"locaux",label:"🏢 Locaux & hébergement",avo:false,calcLabel:"Loyer & charges locaux",calcDefault:3600,
+    items:[
+      {t:"Loyer d'un bureau ou local professionnel",ok:1},
+      {t:"Quote-part du loyer domicile (surface pro / totale)",ok:1},
+      {t:"Charges locatives au prorata (électricité, eau, gaz, internet)",ok:1},
+      {t:"Taxe foncière quote-part pro (si propriétaire)",ok:1},
+      {t:"Charges de copropriété quote-part pro",ok:0},
+      {t:"Entretien et réparations du local pro",ok:1},
+      {t:"Assurance habitation quote-part pro",ok:1},
+      {t:"Alarme, vidéosurveillance du local",ok:1},
+      {t:"Frais de ménage du local pro",ok:1},
+      {t:"Coworking (abonnement ou journée)",ok:1},
+      {t:"Domiciliation commerciale, boîte postale",ok:1},
+    ],
+    note:"Si propriétaire : vous déduisez les charges réelles (électricité, assurance, copro) au prorata de la surface pro. Pas de loyer fictif."
+  },
+  {key:"materiel",label:"💻 Matériel & équipements",avo:false,calcLabel:"Matériel informatique & bureau",calcDefault:1500,
+    items:[
+      {t:"Ordinateur portable ou fixe",ok:1},
+      {t:"Écran(s), clavier, souris, webcam, micro, casque",ok:1},
+      {t:"Imprimante, scanner, photocopieur",ok:1},
+      {t:"Téléphone mobile professionnel",ok:1},
+      {t:"Disque dur externe, NAS, routeur réseau",ok:1},
+      {t:"Mobilier de bureau (bureau, chaise ergonomique)",ok:1},
+      {t:"Climatiseur ou radiateur dédié au bureau",ok:1},
+      {t:"Console ou équipement gaming personnel",ok:-1},
+    ],
+    note:"Bien > ~500 € HT : immobilisation à amortir (3 ans pour l'informatique). Votre comptable établit le tableau."
+  },
+  {key:"logiciels",label:"📦 Logiciels & abonnements SaaS",avo:false,calcLabel:"Logiciels & abonnements",calcDefault:1200,
+    items:[
+      {t:"Suite Adobe, Microsoft 365, Google Workspace",ok:1},
+      {t:"Logiciel comptabilité, facturation, gestion",ok:1},
+      {t:"Outils pro (Notion, Asana, Slack, Zoom, CRM…)",ok:1},
+      {t:"Antivirus, VPN, gestionnaire de mots de passe",ok:1},
+      {t:"Outils IA pro (Claude Pro, ChatGPT Plus…)",ok:1},
+      {t:"Hébergement web, nom de domaine, SSL",ok:1},
+      {t:"Signature électronique (DocuSign, Yousign…)",ok:1},
+      {t:"Emailing pro (Mailchimp, Brevo…)",ok:1},
+      {t:"Spotify, Netflix personnel",ok:-1},
+    ],
+    note:"Usage mixte : déduisez uniquement la quote-part professionnelle."
+  },
+  {key:"deplacement",label:"🚗 Déplacements & transports",avo:false,calcLabel:"Déplacements professionnels",calcDefault:2400,
+    items:[
+      {t:"Barème kilométrique (voiture, moto, vélo électrique)",ok:1},
+      {t:"Train, TGV, avion pour missions pro",ok:1},
+      {t:"Taxi, VTC (Uber, Bolt) pour mission pro",ok:1},
+      {t:"Métro, bus, tram (abonnement ou ticket pro)",ok:1},
+      {t:"Location de voiture pour mission",ok:1},
+      {t:"Péages, stationnement lors de RDV clients",ok:1},
+      {t:"Hôtel, Airbnb pour déplacement pro",ok:1},
+      {t:"Frais de visa pour mission à l'étranger",ok:1},
+      {t:"Amende de stationnement ou infraction",ok:-1},
+      {t:"Trajet domicile ↔ lieu de travail habituel",ok:-1},
+    ],
+    note:"Barème kilométrique : ne pas cumuler avec frais réels. Tenez un carnet de bord kilométrique."
+  },
+  {key:"repas",label:"🍽️ Repas & réception",avo:false,calcLabel:"Repas & réceptions professionnels",calcDefault:1800,
+    items:[
+      {t:"Repas seul en déplacement hors domicile",ok:1},
+      {t:"Repas d'affaires avec client (noter objet + noms)",ok:1},
+      {t:"Déjeuner avec partenaire ou prestataire",ok:1},
+      {t:"Réception pro, cocktail, événement client",ok:1},
+      {t:"Titre-restaurant / Swile (déductible à 60%)",ok:0},
+      {t:"Repas quotidien au bureau sans déplacement",ok:-1},
+    ],
+    note:"Sur chaque note : date, lieu, noms des convives, objet pro. Sans ces infos, risque de rejet."
+  },
+  {key:"formation",label:"📚 Formation & documentation",avo:false,calcLabel:"Formation professionnelle",calcDefault:1000,
+    items:[
+      {t:"Formation pro (CPF ou hors CPF)",ok:1},
+      {t:"Cours en ligne (Udemy, LinkedIn Learning, Coursera…)",ok:1},
+      {t:"Conférence, masterclass, bootcamp pro",ok:1},
+      {t:"Livres, revues, presse spécialisée",ok:1},
+      {t:"Frais d'inscription à un examen ou certification",ok:1},
+      {t:"Coaching professionnel documenté",ok:0},
+      {t:"Romans, Netflix, loisirs culturels perso",ok:-1},
+    ],
+    note:null
+  },
+  {key:"charges",label:"🧾 Charges sociales & fiscales",avo:false,calcLabel:"Cotisations sociales (URSSAF…)",calcDefault:8000,
+    items:[
+      {t:"Cotisations URSSAF (maladie, famille…)",ok:1},
+      {t:"Cotisations retraite de base et complémentaire",ok:1},
+      {t:"Cotisations prévoyance (arrêt maladie, invalidité)",ok:1},
+      {t:"Contrat Madelin (retraite, prévoyance, mutuelle)",ok:1},
+      {t:"Taxe CFE",ok:1},
+      {t:"CSG déductible (6,8%)",ok:0},
+      {t:"CSG non déductible (2,4%) et CRDS",ok:-1},
+      {t:"Impôt sur le revenu",ok:-1},
+    ],
+    note:null
+  },
+  {key:"banque",label:"🏦 Banque & assurances",avo:false,calcLabel:"Banque, assurances & honoraires",calcDefault:2000,
+    items:[
+      {t:"Frais compte bancaire pro, CB, virements",ok:1},
+      {t:"TPE, Stripe, SumUp (commissions paiement)",ok:1},
+      {t:"Assurance RC pro, multirisque, matériel",ok:1},
+      {t:"Assurance protection juridique pro",ok:1},
+      {t:"Honoraires expert-comptable",ok:1},
+      {t:"Honoraires avocat (contrats, conseil…)",ok:1},
+      {t:"Prestataires et sous-traitants (avec facture)",ok:1},
+      {t:"Femme de ménage bureau (part pro uniquement)",ok:0},
+      {t:"Frais compte bancaire personnel",ok:-1},
+    ],
+    note:null
+  },
+  {key:"comm",label:"📣 Communication & marketing",avo:false,calcLabel:"Communication & marketing",calcDefault:800,
+    items:[
+      {t:"Site web (création, maintenance, SEO)",ok:1},
+      {t:"Campagnes pub (Google Ads, Meta, LinkedIn…)",ok:1},
+      {t:"Cartes de visite, flyers, brochures",ok:1},
+      {t:"Logo, identité visuelle, shooting photo",ok:1},
+      {t:"Annuaires professionnels",ok:1},
+      {t:"Cadeaux clients (~69€/an/bénéficiaire max)",ok:0},
+      {t:"Goodies à votre logo",ok:0},
+      {t:"Salon professionnel (stand, badge)",ok:1},
+    ],
+    note:"Cadeaux > 69 €/bénéficiaire/an à déclarer en DAS2."
+  },
+];
+
+// ─── EXPLORATEUR ──────────────────────────────────────
+let expFilter_active = 'all';
+function buildExplorer() {
+  const fEl = document.getElementById('exp-filters');
+  ['all','avocat','general'].forEach((f, i) => {
+    const ch = document.createElement('span');
+    ch.className = 'fchip' + (f==='all'?' active':'') + (f==='avocat'?' avo':'');
+    ch.textContent = f==='all'?'Tout voir':f==='avocat'?'⚖️ Avocats uniquement':'🏢 Général uniquement';
+    ch.onclick = () => {
+      expFilter_active = f;
+      document.querySelectorAll('.fchip').forEach(x=>x.classList.remove('active'));
+      ch.classList.add('active');
+      expFilter();
+    };
+    fEl.appendChild(ch);
+  });
+  const list = document.getElementById('exp-list');
+  let lastIsAvo = null;
+  cats.forEach(cat => {
+    if (lastIsAvo !== cat.avo) {
+      lastIsAvo = cat.avo;
+      const d = document.createElement('div');
+      d.className = 'section-divider';
+      d.dataset.avo = cat.avo ? '1' : '0';
+      d.textContent = cat.avo ? '⚖️ Spécifique avocats' : 'Charges générales';
+      list.appendChild(d);
+    }
+    const div = document.createElement('div');
+    div.className = 'exp-cat' + (cat.avo ? ' avo-cat' : '');
+    div.id = 'xcat-' + cat.key;
+    div.dataset.avo = cat.avo ? '1' : '0';
+    const head = document.createElement('div');
+    head.className = 'exp-cat-head';
+    head.innerHTML = `<span class="exp-cat-title">${cat.label}</span><span class="exp-cat-count" id="xcount-${cat.key}">${cat.items.length} exemples</span><span class="exp-cat-chev open">▲</span>`;
+    const body = document.createElement('div');
+    body.className = 'exp-cat-body';
+    const iw = document.createElement('div'); iw.className = 'items-wrap';
+    cat.items.forEach(item => {
+      const s = document.createElement('span');
+      const cls = item.ok === -1 ? ' no' : item.ok === 0 ? ' warn' : '';
+      s.className = 'item-pill' + cls;
+      s.dataset.t = item.t.toLowerCase();
+      const bCls = item.ok === 1 ? 'b-ok' : item.ok === 0 ? 'b-warn' : 'b-no';
+      const bTxt = item.ok === 1 ? '✓' : item.ok === 0 ? '~' : '✕';
+      s.innerHTML = item.t + `<span class="badge ${bCls}">${bTxt}</span>`;
+      iw.appendChild(s);
+    });
+    body.appendChild(iw);
+    if (cat.note) {
+      const n = document.createElement('div');
+      n.className = 'exp-note' + (cat.avo ? ' avo-note' : '');
+      n.textContent = '💡 ' + cat.note;
+      body.appendChild(n);
+    }
+    let open = true;
+    head.onclick = () => {
+      open = !open;
+      body.style.display = open ? '' : 'none';
+      head.querySelector('.exp-cat-chev').className = 'exp-cat-chev' + (open ? ' open' : '');
+    };
+    div.appendChild(head); div.appendChild(body); list.appendChild(div);
+  });
+  expFilter();
+}
+
+function expFilter() {
+  const s = document.getElementById('exp-search').value.toLowerCase();
+  let total = 0;
+  document.querySelectorAll('.section-divider').forEach(d => {
+    const isAvo = d.dataset.avo === '1';
+    d.style.display = (expFilter_active==='all' || (expFilter_active==='avocat'&&isAvo) || (expFilter_active==='general'&&!isAvo)) ? '' : 'none';
+  });
+  cats.forEach(cat => {
+    const el = document.getElementById('xcat-' + cat.key);
+    if (!el) return;
+    const filterOk = expFilter_active==='all' || (expFilter_active==='avocat'&&cat.avo) || (expFilter_active==='general'&&!cat.avo);
+    if (!filterOk) { el.classList.add('hidden'); return; }
+    el.classList.remove('hidden');
+    const pills = el.querySelectorAll('.item-pill');
+    let vis = 0;
+    pills.forEach(p => {
+      const show = !s || p.dataset.t.includes(s);
+      p.style.display = show ? '' : 'none';
+      if (show) vis++;
+    });
+    total += vis;
+    document.getElementById('xcount-' + cat.key).textContent = vis + ' exemple' + (vis>1?'s':'');
+    el.style.display = (vis===0 && s) ? 'none' : '';
+  });
+  document.getElementById('exp-stats').textContent = total + ' exemple' + (total>1?'s':'') + ' affiché' + (total>1?'s':'');
+}
+
+// ─── CALCULATEUR ──────────────────────────────────────
+const calcCats = cats.filter(c => c.calcLabel);
+function buildCalc() {
+  const container = document.getElementById('calc-cats');
+  calcCats.forEach(cat => {
+    const div = document.createElement('div');
+    div.className = 'calc-cat';
+    const title = document.createElement('div');
+    title.className = 'calc-cat-title';
+    title.textContent = cat.label;
+    div.appendChild(title);
+    const rows = document.createElement('div');
+    rows.className = 'calc-rows';
+    const row = document.createElement('div');
+    row.className = 'calc-row';
+    const lbl = document.createElement('label');
+    lbl.textContent = cat.calcLabel;
+    const inp = document.createElement('input');
+    inp.type = 'number'; inp.min = '0'; inp.step = '100';
+    inp.value = cat.calcDefault;
+    inp.dataset.key = cat.key;
+    inp.oninput = updateCalc;
+    const pct = document.createElement('span');
+    pct.className = 'pct'; pct.textContent = '€/an';
+    row.appendChild(lbl); row.appendChild(inp); row.appendChild(pct);
+    rows.appendChild(row);
+    div.appendChild(rows);
+    container.appendChild(div);
+  });
+  updateCalc();
+}
+
+function updateCalc() {
+  let total = 0;
+  const breakdown = {};
+  document.querySelectorAll('#calc-cats input[type=number]').forEach(inp => {
+    const v = parseFloat(inp.value) || 0;
+    total += v;
+    const cat = calcCats.find(c => c.key === inp.dataset.key);
+    if (cat && v > 0) breakdown[cat.calcLabel] = v;
+  });
+  document.getElementById('r-total').innerHTML = fmt(total) + ' <span>€</span>';
+  document.getElementById('r-30').textContent = fmt(Math.round(total * 0.30)) + ' €';
+  document.getElementById('r-41').textContent = fmt(Math.round(total * 0.41)) + ' €';
+  document.getElementById('r-45').textContent = fmt(Math.round(total * 0.45)) + ' €';
+  const bd = document.getElementById('r-breakdown');
+  bd.innerHTML = '';
+  Object.entries(breakdown).sort((a,b)=>b[1]-a[1]).slice(0,6).forEach(([k,v]) => {
+    bd.innerHTML += `<div class="rb-row"><span class="rb-label">${k}</span><span class="rb-val">${fmt(v)} €</span></div>`;
+  });
+}
+function fmt(n) { return n.toLocaleString('fr-FR'); }
+
+// ─── FAQ ──────────────────────────────────────────────
+const faqs = [
+  {q:"Dois-je avoir un compte bancaire professionnel séparé ?",a:"Ce n'est pas obligatoire pour les professions libérales, mais c'est fortement recommandé. Un compte dédié facilite la comptabilité, la séparation des flux pro/perso, et rassure votre comptable et l'administration fiscale en cas de contrôle."},
+  {q:"Que se passe-t-il si je me fais contrôler et qu'une dépense est refusée ?",a:"L'administration réintègre la dépense dans votre bénéfice et vous devez payer l'impôt correspondant, majoré d'intérêts de retard (0,20%/mois). Si le refus porte sur un montant significatif avec mauvaise foi avérée, des pénalités supplémentaires peuvent s'appliquer. D'où l'importance des justificatifs."},
+  {q:"Puis-je déduire les frais d'un véhicule personnel utilisé à titre pro ?",a:"Oui, via le barème kilométrique de l'administration fiscale. Ce barème couvre forfaitairement le carburant, l'entretien, l'assurance et la dépréciation. Vous ne pouvez pas en plus déduire les frais réels sur le même véhicule. Tenez un carnet de bord précis (date, km, destination, objet pro)."},
+  {q:"Que signifie 'usage mixte' et comment le proratiser ?",a:"Un bien ou service à usage mixte sert à la fois pour l'activité professionnelle et pour des besoins personnels. Vous ne déduisez que la quote-part pro. La clé de répartition doit être réaliste et justifiable : pour un téléphone, c'est souvent 50%. Pour internet à domicile, beaucoup l'estiment à 80% pro. Pour le logement, c'est strictement la surface dédiée au bureau / surface totale."},
+  {q:"Mon comptable fait tout — pourquoi dois-je connaître ces règles ?",a:"Parce que vous êtes la première source d'information de votre comptable. Si vous ne lui communiquez pas une dépense, il ne peut pas la déduire. À l'inverse, si vous lui remettez des dépenses non déductibles, il peut vous alerter — mais certaines passent parfois inaperçues. Mieux vous connaissez les règles, meilleure sera votre comptabilité."},
+  {q:"Peut-on déduire les frais de garde d'enfant ?",a:"Non — les frais de garde relèvent de la vie personnelle, pas de l'activité professionnelle. En revanche, vous pouvez bénéficier d'un crédit d'impôt pour les frais de garde (garde à domicile ou crèche), mais c'est un mécanisme fiscal personnel, pas une déduction professionnelle."},
+  {q:"Est-ce que les honoraires de mon comptable sont déductibles ?",a:"Oui, intégralement. Les honoraires d'expert-comptable (tenue de comptabilité, établissement de la 2035, conseil…) sont une dépense professionnelle déductible à 100%, avec facture."},
+  {q:"Je suis avocat — puis-je inscrire ma bibliothèque juridique à l'actif ?",a:"Oui, si les ouvrages ont une valeur individuelle ou un lot cohérent > 500 € HT. En pratique, la plupart des avocats passent directement les achats de documentation en charges, ce qui est admis fiscalement pour les montants courants (codes, revues, abonnements numériques)."},
+];
+function buildFaq() {
+  const c = document.getElementById('faq-container');
+  faqs.forEach(f => {
+    const item = document.createElement('div');
+    item.className = 'faq-item';
+    const q = document.createElement('div');
+    q.className = 'faq-q';
+    q.innerHTML = `<span>${f.q}</span><span class="faq-q-icon">+</span>`;
+    const a = document.createElement('div');
+    a.className = 'faq-a';
+    a.textContent = f.a;
+    q.onclick = () => {
+      const open = a.classList.toggle('open');
+      q.classList.toggle('open', open);
+    };
+    item.appendChild(q); item.appendChild(a); c.appendChild(item);
+  });
+}
+
+// ─── INIT ─────────────────────────────────────────────
+buildExplorer();
+buildCalc();
+buildFaq();
+</script>
+</body>
+</html>
